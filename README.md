@@ -67,10 +67,14 @@ pip install -r requirements.txt
 python main.py
 ```
 
-`activity.py` tiene la lógica sin dependencias (texto de cada evento, formato de respuesta) y `main.py` la conexión con RabbitMQ y Mongo. Tests:
+`activity.py` tiene la lógica sin dependencias (texto de cada evento, formato de respuesta) y `main.py` la conexión con RabbitMQ y Mongo.
+
+## Tests
 
 ```bash
-pip install pytest ruff
+pip install -r requirements-dev.txt
 ruff check .
 pytest
 ```
+
+Necesitan Docker: Testcontainers levanta un MongoDB y un RabbitMQ reales para cada corrida y los borra al terminar. `pytest` muestra el coverage y falla si queda bajo 80%.

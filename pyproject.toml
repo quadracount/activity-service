@@ -1,7 +1,16 @@
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+addopts = "--cov --cov-report=term-missing -p no:cacheprovider"
 
 [tool.ruff]
 line-length = 110
 target-version = "py312"
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
